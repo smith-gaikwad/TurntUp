@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+/* ========================================
+   TurntUp Design System — Dark Premium
+   Inspired by BookMyShow, District, Insider
+   ======================================== */
+
+@theme {
+  --color-primary: #050507;
+  --color-surface: #0c0c0f;
+  --color-surface-2: #141418;
+  --color-surface-3: #1c1c22;
+  --color-surface-4: #24242c;
+  --color-border-base: #222228;
+  --color-border-light: #2e2e38;
+  --color-accent: #F5E642;
+  --color-accent-dim: #c4b630;
+  --color-danger: #FF3A3A;
+  --color-success: #3CC87A;
+  --color-text-primary: #F2F2F2;
+  --color-text-muted: #9a9a9a;
+  --color-text-dim: #565660;
+
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   Scrollbar — Ultra thin & premium
+   ======================================== */
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(245, 230, 66, 0.2); }
+  50% { box-shadow: 0 0 24px rgba(245, 230, 66, 0.5); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease forwards; }
+.animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+.animate-scale-in { animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-slide-right { animation: slideInRight 0.5s ease forwards; }
+.animate-slide-down { animation: slideDown 0.3s ease forwards; }
+.animate-kenburns { animation: kenburns 15s ease-in-out alternate infinite; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* ========================================
+   Glass Effects — Premium layering
+   ======================================== */
+
+.glass {
+  background: rgba(10, 10, 14, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-card {
+  background: rgba(14, 14, 18, 0.6);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ========================================
+   Concert Card — Premium Poster Style
+   ======================================== */
+
+.concert-card {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  background: var(--color-surface);
+  border: 1px solid transparent;
+}
+
+.concert-card:hover {
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.concert-card img {
+  filter: brightness(0.82) saturate(1.15);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.concert-card:hover img {
+  filter: brightness(1) saturate(1.25);
+  transform: scale(1.08);
+}
+
+/* ========================================
+   Ticket Perforations (E-Ticket)
+   ======================================== */
+
+.ticket-perforation {
+  border-top: 2px dashed var(--color-border-base);
+  position: relative;
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+.ticket-perforation::before { left: -12px; }
+.ticket-perforation::after { right: -12px; }
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .ticket-card {
+    break-inside: avoid;
+    border: 2px solid #000 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ========================================
+   Input Styles
+   ======================================== */
+
+input, select, textarea {
+  outline: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px var(--color-surface-2) inset;
+  -webkit-text-fill-color: var(--color-text-primary);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ========================================
+   Selection color
+   ======================================== */
+
+::selection {
+  background: rgba(245, 230, 66, 0.25);
+  color: white;
+}
+
+/* ========================================
+   Drop shadow text utility
+   ======================================== */
+
+.drop-shadow-2xl {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6), 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   Focus visible for accessibility
+   ======================================== */
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Hero specific styles
+   ======================================== */
+
+.hero-image-wrapper {
+  will-change: opacity;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   Skeleton loader
+   ======================================== */
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface-2) 25%, var(--color-surface-3) 50%, var(--color-surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: 8px;
+}
+
+/* ========================================
+   Noise texture overlay (subtle)
+   ======================================== */
+
+.noise-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   Premium gradient text
+   ======================================== */
+
+.gradient-text {
+  background: linear-gradient(135deg, #F5E642, #FFD700, #F5E642);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
